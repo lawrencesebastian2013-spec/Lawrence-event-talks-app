@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Explorer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- App stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="glass">
+            <div class="logo-section">
+                <h1>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: #3b82f6;">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    BigQuery Releases
+                </h1>
+                <p>Track Google Cloud BigQuery updates, features, and fixes.</p>
+            </div>
+            
+            <div class="actions-section">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <span class="spinner"></span>
+                    <span class="btn-text">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                        </svg>
+                        Refresh Notes
+                    </span>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Status Bar -->
+        <div class="status-bar glass">
+            <div class="status-bar-info">
+                <div id="status-dot" class="status-dot"></div>
+                <span>Sync Status: Ready</span>
+            </div>
+            <div id="update-time">Loading...</div>
+        </div>
+        
+        <!-- Filters -->
+        <div id="filters" class="filters-container">
+            <!-- Dynamically populated via JS -->
+            <button class="filter-badge active">ALL</button>
+        </div>
+        
+        <!-- Feed Container -->
+        <main id="feed-container">
+            <!-- Dynamically populated via JS -->
+            <div class="empty-state glass">
+                <p>Loading latest release feed from Google Cloud...</p>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Floating Bottom Bar for selected update -->
+    <div id="floating-bar" class="floating-bar glass">
+        <div class="bar-details">
+            <span class="bar-title">Selected Release Note</span>
+            <div id="bar-preview" class="bar-preview">Click a card below to select...</div>
+        </div>
+        <div class="bar-actions">
+            <button id="cancel-selection-btn" class="btn btn-secondary">Deselect</button>
+            <button id="tweet-btn" class="btn btn-primary">
+                <!-- Twitter icon -->
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 4px;">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                Tweet Update
+            </button>
+        </div>
+    </div>
+    
+    <!-- App javascript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
